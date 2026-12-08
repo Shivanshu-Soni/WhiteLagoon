@@ -1,0 +1,48 @@
+@model LoginVM
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="card p-4 mx-auto" style="max-width: 460px;">
+    <h1 class="h3 mb-3 text-center">Sign In</h1>
+
+    <div class="alert alert-secondary small mb-3">
+        <div><strong>Demo Admin:</strong> admin@whitelagoon.com / Admin@123</div>
+        <div><strong>Demo Guest:</strong> guest@whitelagoon.com / Guest@123</div>
+    </div>
+
+    <form asp-action="Login" method="post" class="row g-3">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="col-12">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 form-check ms-2">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label asp-for="RememberMe" class="form-check-label"></label>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </div>
+
+        <div class="col-12 text-center small">
+            Don't have an account? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Register</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

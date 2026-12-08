@@ -1,0 +1,142 @@
+@model HomeVM
+
+<div id="VillasList" class="row g-4">
+    @if (!Model.Villas.Any())
+    {
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                No villas matched your search criteria. Try adjusting the guest count or search text.
+            </div>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.Villas)
+        {
+            var villa = item.Villa;
+            var modalId = $"villaModal_{villa.Id}";
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 overflow-hidden">
+                    <img src="@(string.IsNullOrWhiteSpace(villa.ImageUrl) ? "https://placehold.co/600x400" : villa.ImageUrl)"
+                         class="card-img-top"
+                         style="height: 220px; object-fit: cover;"
+                         alt="@villa.Name" />
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0">@villa.Name</h5>
+                            @if (item.IsAvailable)
+                            {
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                    @item.AvailableRooms available
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                                    Sold Out
+                                </span>
+                            }
+                        </div>
+
+                        <p class="card-text text-secondary small flex-grow-1">@villa.Description</p>
+
+                        <div class="d-flex justify-content-between small text-secondary mb-3">
+                            <span><i class="bi bi-people me-1"></i>Max @villa.Occupancy guests</span>
+                            <span><i class="bi bi-arrows-fullscreen me-1"></i>@villa.SqFt sqft</span>
+                        </div>
+
+                        @if (villa.Amenities.Any())
+                        {
+                            <div class="mb-3 d-flex flex-wrap gap-1">
+                                @foreach (var amenity in villa.Amenities.Take(3))
+                                {
+                                    <span class="badge bg-secondary-subtle text-light">@amenity.Name</span>
+                                }
+                            </div>
+                        }
+
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                            <div>
+                                <span class="fs-5 fw-bold text-primary">@villa.Price.ToString("c")</span>
+                                <span class="small text-secondary">/ night</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button"
+                                        class="btn btn-outline-secondary btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#@modalId">
+                                    Details
+                                </button>
+                                @if (item.IsAvailable)
+                                {
+                                    <a asp-controller="Booking"
+                                       asp-action="FinalizeBooking"
+                                       asp-route-villaId="@villa.Id"
+                                       asp-route-checkInDate="@Model.CheckInDate.ToString("yyyy-MM-dd")"
+                                       asp-route-nights="@Model.Nights"
+                                       class="btn btn-primary btn-sm">
+                                        Book Now
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-secondary btn-sm" disabled>Unavailable</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="@modalId" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">@villa.Name</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row g-3">
+                                <div class="col-md-5">
+                                    <img src="@(string.IsNullOrWhiteSpace(villa.ImageUrl) ? "https://placehold.co/600x400" : villa.ImageUrl)"
+                                         class="img-fluid rounded"
+                                         alt="@villa.Name" />
+                                </div>
+                                <div class="col-md-7">
+                                    <p>@villa.Description</p>
+                                    <p class="mb-1"><strong>Occupancy:</strong> @villa.Occupancy guests</p>
+                                    <p class="mb-1"><strong>Area:</strong> @villa.SqFt sqft</p>
+                                    <p class="mb-3"><strong>Rate:</strong> @villa.Price.ToString("c") / night</p>
+                                    @if (villa.Amenities.Any())
+                                    {
+                                        <h6>Amenities</h6>
+                                        <ul class="small mb-0">
+                                            @foreach (var amenity in villa.Amenities)
+                                            {
+                                                <li><strong>@amenity.Name</strong>@(string.IsNullOrWhiteSpace(amenity.Description) ? "" : $" — {amenity.Description}")</li>
+                                            }
+                                        </ul>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                            @if (item.IsAvailable)
+                            {
+                                <a asp-controller="Booking"
+                                   asp-action="FinalizeBooking"
+                                   asp-route-villaId="@villa.Id"
+                                   asp-route-checkInDate="@Model.CheckInDate.ToString("yyyy-MM-dd")"
+                                   asp-route-nights="@Model.Nights"
+                                   class="btn btn-primary btn-sm">
+                                    Proceed to Book
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

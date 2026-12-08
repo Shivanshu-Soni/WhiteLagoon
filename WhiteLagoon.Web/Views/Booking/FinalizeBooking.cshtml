@@ -1,0 +1,81 @@
+@model FinalizeBookingVM
+
+@{
+    ViewData["Title"] = "Finalize Booking";
+}
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card p-4 h-100">
+            <h2 class="h4 mb-3">Villa Summary</h2>
+            @if (Model.Villa is not null)
+            {
+                <img src="@(string.IsNullOrWhiteSpace(Model.Villa.ImageUrl) ? "https://placehold.co/600x400" : Model.Villa.ImageUrl)"
+                     class="img-fluid rounded mb-3"
+                     style="max-height: 260px; object-fit: cover;"
+                     alt="@Model.Villa.Name" />
+                <h4>@Model.Villa.Name</h4>
+                <p class="text-secondary">@Model.Villa.Description</p>
+                <div class="border-top pt-3 mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Check-In</span>
+                        <strong>@Model.CheckInDate.ToString("yyyy-MM-dd")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Check-Out</span>
+                        <strong>@Model.CheckOutDate.ToString("yyyy-MM-dd")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Duration</span>
+                        <strong>@Model.Nights @(Model.Nights == 1 ? "Night" : "Nights")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between fs-5 text-primary pt-2 border-top mt-2">
+                        <span>Total Cost</span>
+                        <strong>@Model.TotalCost.ToString("c")</strong>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card p-4 h-100">
+            <h2 class="h4 mb-3">Guest Details</h2>
+            <form asp-action="FinalizeBooking" method="post" class="row g-3">
+                <input asp-for="VillaId" type="hidden" />
+                <input asp-for="CheckInDate" type="hidden" />
+                <input asp-for="Nights" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="col-12">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Phone" class="form-label"></label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 pt-3 d-flex justify-content-between">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-credit-card me-1"></i>Confirm &amp; Pay @Model.TotalCost.ToString("c")
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,45 @@
+@model VillaFormVM
+
+@{
+    ViewData["Title"] = "Delete Villa";
+}
+
+<div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+    <h1 class="h3 mb-0 text-danger">Delete Villa</h1>
+    <a asp-controller="Villa" asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left-circle me-1"></i>Back to List
+    </a>
+</div>
+
+<div class="card p-4">
+    <form asp-action="Delete" asp-controller="Villa" method="post" class="row g-3">
+        <input asp-for="Id" type="hidden" />
+
+        <div class="form-floating col-md-6">
+            <input asp-for="Name" class="form-control" disabled />
+            <label asp-for="Name"></label>
+        </div>
+
+        <div class="form-floating col-md-6">
+            <input asp-for="Price" class="form-control" disabled />
+            <label asp-for="Price"></label>
+        </div>
+
+        <div class="form-floating col-md-6">
+            <input asp-for="SqFt" class="form-control" disabled />
+            <label asp-for="SqFt"></label>
+        </div>
+
+        <div class="form-floating col-md-6">
+            <input asp-for="Occupancy" class="form-control" disabled />
+            <label asp-for="Occupancy"></label>
+        </div>
+
+        <div class="col-12 pt-2 d-flex gap-2 justify-content-end">
+            <a asp-controller="Villa" asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button class="btn btn-danger" type="submit">
+                <i class="bi bi-trash-fill me-1"></i>Confirm Delete
+            </button>
+        </div>
+    </form>
+</div>
